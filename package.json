@@ -1,0 +1,29 @@
+{
+  "name": "auctoritas-ext-kanban",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Extensão Kanban e recorrência para o Auctoritas",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/dev.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "release-info": "node scripts/release-info.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "lucide-react": "^1.97.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@vitejs/plugin-react": "^6.4.0",
+    "react": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

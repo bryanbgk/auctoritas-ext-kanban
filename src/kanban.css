@@ -1,0 +1,99 @@
+/* Estilos da extensão Kanban — todas as classes começam com .ext-kanban */
+
+.ext-kanban { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.ext-kanban-bar { display: flex; align-items: center; justify-content: space-between; }
+.ext-kanban-editor { margin-bottom: 0.25rem; }
+
+.ext-kanban-board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85%, 300px);
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+  margin-inline: calc(-0.9rem - var(--safe-right)) calc(-0.9rem - var(--safe-left));
+  padding-inline: calc(0.9rem + var(--safe-left)) calc(0.9rem + var(--safe-right));
+  align-items: start;
+}
+
+.ext-kanban-col {
+  scroll-snap-align: start;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+  min-height: 120px;
+  border: 2px dashed transparent;
+}
+.ext-kanban-col.drag-over { border-color: var(--primary); }
+.ext-kanban-col > header { display: flex; align-items: center; justify-content: space-between; padding: 0.1rem 0.25rem 0; }
+.ext-kanban-col > header h3 { font-size: 0.9rem; font-weight: 700; }
+.ext-kanban-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ext-kanban-empty { text-align: center; padding: 1rem 0; }
+
+.ext-kanban-card {
+  background: var(--card-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.ext-kanban-card[class*='c-'] { border-color: transparent; }
+.ext-kanban-card.done .ext-kanban-title { text-decoration: line-through; color: var(--muted); }
+.ext-kanban-card-body {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.65rem 0.7rem 0.3rem;
+}
+.ext-kanban-title { font-weight: 650; overflow-wrap: anywhere; }
+.ext-kanban-meta { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.ext-kanban-meta .chip { font-size: 0.75rem; }
+.ext-kanban-move { display: flex; align-items: center; gap: 0.2rem; padding: 0 0.3rem 0.3rem; }
+.ext-kanban-move select {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+  min-height: 32px;
+}
+
+.ext-kanban-cols-editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.ext-kanban-cols-editor select { min-width: 0; text-overflow: ellipsis; }
+.ext-kanban-cols-editor ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+.ext-kanban-cols-editor li { display: flex; align-items: center; gap: 0.15rem; }
+.ext-kanban-cols-editor li input,
+.ext-kanban-add-col input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  min-height: 40px;
+}
+.ext-kanban-add-col { display: flex; gap: 0.4rem; }
+
+.ext-kanban-section { display: grid; gap: 0.75rem; }
+.ext-kanban-rec-row { display: flex; align-items: center; gap: 0.5rem; }
+.ext-kanban-rec-row input,
+.ext-kanban-rec-row select {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  min-height: 44px;
+}
+.ext-kanban-rec-row input { width: 5rem; }
+.ext-kanban-rec-row select { flex: 1; }
+.ext-kanban-check { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; }
+.ext-kanban-check input { margin-top: 0.2rem; width: 18px; height: 18px; flex: none; }
