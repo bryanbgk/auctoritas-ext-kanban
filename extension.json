@@ -1,0 +1,9 @@
+{
+  "id": "kanban",
+  "name": "Kanban e recorrência",
+  "version": "1.0.0",
+  "description": "Quadro Kanban com colunas configuráveis e tarefas recorrentes, que se recriam ao serem concluídas.",
+  "author": "bryanbgk",
+  "apiVersion": 1,
+  "repository": "https://github.com/bryanbgk/auctoritas-ext-kanban"
+}
